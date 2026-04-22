@@ -1,0 +1,301 @@
+:root
+{
+    --bg: #0b0f0a;
+    --fg: #c9f5c9;
+    --dim: #5a7a5a;
+    --accent: #39ff14;
+    --error: #ff4d4d;
+    --panel: #11170f;
+}
+
+*
+{
+    box-sizing: border-box;
+}
+
+html, body
+{
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+body
+{
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+header
+{
+    border-bottom: 1px solid var(--dim);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+h1
+{
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.btn
+{
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.btn:hover:not(:disabled)
+{
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.btn:disabled
+{
+    color: var(--dim);
+    border-color: var(--dim);
+    cursor: not-allowed;
+}
+
+.btn.secondary
+{
+    color: var(--fg);
+    border-color: var(--dim);
+}
+
+.btn.secondary:hover:not(:disabled)
+{
+    background: var(--dim);
+    color: var(--bg);
+}
+
+.toolbar
+{
+    margin: 12px 0 20px 0;
+}
+
+.workspace
+{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel
+{
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    padding: 12px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel h2
+{
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: normal;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.breadcrumb
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--dim);
+}
+
+.breadcrumb .path
+{
+    color: var(--fg);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-list
+{
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    max-height: 420px;
+}
+
+.file-list li
+{
+    padding: 3px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-list li.file:hover
+{
+    background: #1a2314;
+    color: var(--accent);
+}
+
+.file-list li.file.active
+{
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.file-list li.dir
+{
+    color: var(--dim);
+}
+
+.file-list li.dir:hover
+{
+    background: #1a2314;
+    color: var(--fg);
+}
+
+.file-list li .badge
+{
+    display: inline-block;
+    font-size: 10px;
+    color: var(--dim);
+    border: 1px solid var(--dim);
+    padding: 0 4px;
+    margin-right: 6px;
+    letter-spacing: 1px;
+}
+
+.file-list .empty
+{
+    color: var(--dim);
+    padding: 3px 6px;
+    cursor: default;
+}
+
+.list-footer
+{
+    margin-top: 8px;
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.viewer-header
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.viewer-header .filename
+{
+    color: var(--fg);
+    font-size: 13px;
+}
+
+.viewer-header .filename.empty
+{
+    color: var(--dim);
+}
+
+textarea
+{
+    flex: 1;
+    width: 100%;
+    min-height: 260px;
+    background: #060908;
+    color: var(--fg);
+    border: 1px solid var(--dim);
+    padding: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus
+{
+    border-color: var(--accent);
+}
+
+textarea:disabled
+{
+    color: var(--dim);
+}
+
+.viewer-actions
+{
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.console
+{
+    background: var(--panel);
+    border: 1px solid var(--dim);
+    padding: 12px;
+}
+
+.console h2
+{
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: normal;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.log
+{
+    max-height: 160px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+.log .line
+{
+    padding: 1px 0;
+}
+
+.log .line .time
+{
+    color: var(--dim);
+    margin-right: 8px;
+}
+
+.log .line.error .msg
+{
+    color: var(--error);
+}
+
+.log .line.ok .msg
+{
+    color: var(--fg);
+}

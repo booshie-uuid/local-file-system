@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>LocalFileSystem.JS Test Page</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="libs/knockout-3.5.1.js"></script>
+<script src="../LocalFileSystem.js"></script>
+<script src="TestApp.js"></script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>&#x259A; LocalFileSystem.js &#x259A;</h1>
+</header>
+
+<div class="toolbar">
+    <button class="btn" data-bind="click: pickFolder">[ SELECT FOLDER ]</button>
+</div>
+
+<div class="workspace" data-bind="visible: ready">
+
+    <div class="panel">
+        <h2>// FILES</h2>
+        <div class="breadcrumb">
+            <span class="path" data-bind="text: pathDisplay"></span>
+            <button class="btn secondary" data-bind="click: onUpClick, visible: !atRoot()">[ up ]</button>
+        </div>
+        <ul class="file-list" data-bind="foreach: entries, visible: !isEmptyDir()">
+            <li data-bind="css: { file: kind === 'file', dir: kind === 'directory', active: $root.isActive($data) }, click: () => $root.onEntryClick($data)">
+                <!-- ko if: kind === 'directory' -->
+                <span class="badge">DIR</span><span data-bind="text: name"></span>
+                <!-- /ko -->
+                <!-- ko if: kind === 'file' -->
+                <span data-bind="text: name"></span>
+                <!-- /ko -->
+            </li>
+        </ul>
+        <ul class="file-list" data-bind="visible: isEmptyDir">
+            <li class="empty">// empty directory</li>
+        </ul>
+        <div class="list-footer">
+            <button class="btn secondary" data-bind="click: onRefreshClick">[ refresh ]</button>
+            <button class="btn secondary" data-bind="click: onNewFolderClick">[ new folder ]</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="viewer-header">
+            <h2>// VIEWER</h2>
+            <span class="filename" data-bind="text: filenameText, css: { empty: filenameEmpty }"></span>
+        </div>
+        <textarea placeholder="// select a file or click [ new file ]" data-bind="value: content, enable: hasActiveFile"></textarea>
+        <div class="viewer-actions">
+            <button class="btn" data-bind="click: onSaveClick, enable: hasActiveFile">[ save ]</button>
+            <button class="btn secondary" data-bind="click: onNewClick">[ new file ]</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="console">
+    <h2>// CONSOLE</h2>
+    <div class="log" data-bind="foreach: logLines">
+        <div data-bind="css: 'line ' + kind">
+            <span class="time" data-bind="text: time"></span><span class="msg" data-bind="text: msg"></span>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>
